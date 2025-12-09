@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Escuela · Cursos de Regularización</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* 1. Variables CSS Simplificadas (Colores) */
+      :root{
+        --bg: #0f172a;          /* Fondo Oscuro */
+        --card: #1e293b;        /* Fondo de Tarjeta */
+        --muted: #94a3b8;       /* Texto Secundario */
+        --text: #e2e8f0;        /* Texto Principal */
+        --brand: #7c3aed;       /* Color Principal (Morado) */
+        --brand-2: #22d3ee;     /* Color Secundario (Azul Claro) */
+        --radius: 8px;
+      }
+
+      /* Reseteo Básico */
+      *{box-sizing:border-box}
+      body{
+        margin:0; 
+        font-family:'Poppins', sans-serif; /* Usamos Poppins como principal */
+        color:var(--text);
+        background:var(--bg); /* Un solo color de fondo */
+      }
+      a{color:inherit; text-decoration: none;} /* Enlaces sin subrayado por defecto */
+      .container{width:90%; max-width:1100px; margin:0 auto} /* Contenedor centrado */
+
+      /* 2. Header y Navegación */
+      header{
+        background: var(--bg);
+        border-bottom:1px solid rgba(148,163,184,.12);
+        padding: 15px 0;
+      }
+      .nav{
+        display:flex; 
+        align-items:center; 
+        justify-content:space-between;
+      }
+      .brand{
+        display:flex; 
+        align-items:center; 
+        gap:10px; 
+        font-weight:700;
+      }
+      .brand-badge{
+        width:30px; height:30px; border-radius:5px;
+        background: var(--brand); 
+        display:grid; 
+        place-items:center; 
+        font-weight:700;
+      }
+      .brand small{
+        display:block; 
+        font-weight:400; 
+        color:var(--muted); 
+        font-size:.8rem;
+      }
+      .nav-cta{
+        display:inline-block;
+        padding:8px 14px; 
+        border-radius:20px;
+        background: var(--brand); 
+        color:white; 
+        font-weight:600; 
+        transition: background-color 0.3s;
+      }
+      .nav-cta:hover{
+        background: var(--brand-2); /* Cambio de color simple al pasar el mouse */
+      }
+
+      /* 3. Sección Hero (Principal) */
+      .hero{
+        display:flex; /* Usamos Flexbox en lugar de Grid complejo */
+        flex-wrap: wrap; /* Para que baje en móviles */
+        gap:30px; 
+        align-items:center; 
+        padding:60px 0 40px;
+      }
+      .hero > div {
+        flex: 1; /* Ocupa el espacio disponible */
+        min-width: 300px; /* Ancho mínimo para que se separen */
+      }
+      .title{
+        font-size: 2.5rem; /* Tamaño fijo */
+        line-height:1.1; 
+        margin:0 0 10px; 
+        font-weight:700;
+      }
+      .title span{
+        color: var(--brand-2); /* Usamos un color fijo para el destaque */
+      }
+      .subtitle{
+        color:var(--muted); 
+        font-size: 1.1rem; 
+        margin:0 0 20px;
+      }
+      .cta{
+        display:inline-block; 
+        font-weight:600; 
+        padding:12px 20px; 
+        border-radius:20px; 
+        background:var(--brand);
+        color:white; 
+        transition: transform 0.3s;
+      }
+      .cta:hover{transform:translateY(-1px)} /* Efecto simple al pasar el mouse */
+
+      /* Tarjeta de Cursos (Simplificada) */
+      .book-card{
+        background:var(--card); 
+        border:1px solid rgba(148,163,184,.12);
+        border-radius:var(--radius); 
+        padding:20px; 
+        text-align: center;
+      }
+      .badge{
+        display:inline-block; 
+        padding:5px 10px; 
+        border-radius:15px; 
+        font-size:.8rem; 
+        background:rgba(124,58,237,.2); 
+        color:#d8b4fe; 
+        margin-bottom:15px; 
+        font-weight:600
+      }
+      /* Estilos para la imagen */
+      .course-image {
+        width: 100%;
+        max-height: 200px; /* Limita un poco la altura para que no sea muy grande */
+        object-fit: cover; /* Asegura que la imagen cubra el área sin deformarse */
+        border-radius: var(--radius);
+        margin-bottom: 20px;
+        display: block; /* Asegura que no haya espacios debajo de la imagen */
+      }
+      .course-list{
+        display:flex; 
+        flex-wrap:wrap; 
+        justify-content: center;
+        gap:8px; 
+        margin-top:10px
+      }
+      .pill{
+        padding:6px 12px; 
+        border-radius:15px; 
+        border:1px solid var(--muted); 
+        background: var(--bg);
+        font-size: 0.9rem;
+      }
+
+      /* 4. Categorías y Grid de Features */
+      .categories{padding:20px 0 10px; display:flex; gap:10px; flex-wrap:wrap}
+      .cat{
+        border-radius:20px; 
+        padding:10px 15px; 
+        font-weight:600;
+        background: var(--card); 
+        border:1px solid rgba(148,163,184,.18); 
+        cursor:pointer;
+      }
+      .cat:hover{opacity: .8;} /* Efecto simple */
+      
+      .grid{
+        display:flex; /* Usamos Flexbox simple */
+        flex-wrap: wrap;
+        gap:15px; 
+        padding:40px 0 60px
+      }
+      .card{
+        flex: 1 1 calc(33.33% - 15px); /* Ocupa un tercio del espacio */
+        min-width: 250px; /* Asegura que baje en pantallas pequeñas */
+        background:var(--card); 
+        border:1px solid rgba(148,163,184,.12);
+        border-radius:var(--radius); 
+        padding:20px; 
+      }
+      .card h3{margin:0 0 8px; font-size:1.1rem}
+      .card p{margin:0; color:var(--muted); font-size:.9rem}
+
+      /* 5. Footer */
+      footer{
+        padding:20px 0 30px; 
+        color:var(--muted); 
+        font-size: 0.9rem;
+        border-top:1px solid rgba(148,163,184,.12);
+        text-align: center;
+      }
+
+      /* Media Queries Simplificadas (Para móvil) */
+      @media (max-width: 760px){
+        .hero > div, .card{
+            min-width: 100%; /* Las secciones ocupan todo el ancho en móvil */
+        }
+        .hero{padding-top: 30px;}
+        .title{font-size: 2rem;}
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="brand-badge">EA</div>
+          <div>
+            Escuela <small>cursos de regularización</small>
+          </div>
+        </div>
+        <a class="nav-cta" href="#reservar">Reservar curso</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1 class="title">Aprende <span>este curso</span> fácil</h1>
+          <p class="subtitle">Refuerza tus conocimientos con clases claras y acompañamiento personalizado. Preparación para exámenes, tareas y proyectos.</p>
+          <a id="reservar" class="cta" href="#contacto" aria-label="Reservar mi curso">Reservar mi curso →</a>
+          <div class="categories" aria-label="Categorías">
+            <span class="cat">Materias</span>
+            <span class="cat">Matemáticas</span>
+            <span class="cat">Inglés</span>
+          </div>
+        </div>
+
+        <div class="book-card">
+       
+          
+          <img 
+            src="img/imgfondo.png" 
+            alt="Estudiantes sosteniendo carpetas en un pasillo universitario" 
+            class="course-image"
+          />
+          
+          
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Información">
+        <article class="card">
+          <h3>Clases a tu ritmo</h3>
+          <p>Horarios flexibles y materiales digitales para que avances sin estrés.</p>
+        </article>
+        <article class="card">
+          <h3>Tutores expertos</h3>
+          <p>Acompañamiento personalizado por docentes con experiencia comprobada.</p>
+        </article>
+        <article class="card">
+          <h3>Resultados medibles</h3>
+          <p>Seguimiento de progreso, mini evaluaciones y reportes para padres.</p>
+        </article>
+        <article class="card">
+          <h3>Preparación para exámenes</h3>
+          <p>Estrategias, guías y simulacros para ingresar con seguridad.</p>
+        </article>
+        <article class="card">
+          <h3>Modalidad híbrida</h3>
+          <p>Presencial y en línea. ¡Tú eliges cómo aprender!</p>
+        </article>
+        <article class="card" id="contacto">
+          <h3>Reserva tu lugar</h3>
+          <p>Escríbenos a <a href="mailto:contacto@escuela.example">contacto@escuela.example</a> para iniciar hoy.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2025 Escuela de Regularización · Hecho con ❤️ y puro HTML/CSS</div>
+    </footer>
+  </body>
+</html>
